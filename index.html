@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Abrir página en about:blank</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Abrir enlace en about:blank</h2>
+    <input type="text" id="url" placeholder="Introduce un enlace (https://...)" />
+    <button onclick="abrirVentana()">Abrir</button>
+</div>
+
+<script>
+function abrirVentana() {
+    const url = document.getElementById("url").value.trim();
+
+    if (!url) {
+        alert("Por favor, introduce un enlace válido.");
+        return;
+    }
+
+    // Abre una ventana en blanco
+    var win = window.open("about:blank", "_blank");
+
+    if (!win) {
+        alert("Tu navegador bloqueó la ventana emergente.");
+        return;
+    }
+
+    var doc = win.document;
+
+    // Crea un iframe
+    var iframe = doc.createElement("iframe");
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.style.border = "none";
+    iframe.src = url;
+
+    // Inserta el iframe en la ventana
+    doc.body.style.margin = "0";
+    doc.body.appendChild(iframe);
+}
+</script>
+
+</body>
+</html>
